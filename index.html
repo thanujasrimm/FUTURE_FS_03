@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Brew Haven Café</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f5f2;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: #3e2723;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* QUOTE */
+.quote-section {
+    background: #fff3e0;
+    text-align: center;
+    padding: 40px;
+    font-size: 22px;
+    font-style: italic;
+    color: #5d4037;
+}
+
+/* MENU */
+section {
+    padding: 60px 40px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.menu-card h3 {
+    padding: 10px;
+}
+
+.price {
+    padding: 0 10px 15px;
+    font-weight: bold;
+    color: #6d4c41;
+}
+
+/* SPECIAL */
+.special {
+    background: #6d4c41;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* FEEDBACK FORM */
+.feedback {
+    background: #fff8f0;
+    padding: 50px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.feedback input,
+.feedback textarea,
+.feedback select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.feedback button {
+    background: #6d4c41;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.success-message {
+    display: none;
+    color: green;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #3e2723;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>☕ Brew Haven Café</h2>
+<nav>
+<a href="#menu">Menu</a>
+<a href="#special">Special</a>
+<a href="#feedback">Feedback</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Fresh Coffee & Delicious Meals</h1>
+<p id="rotating-quote">Sip. Relax. Repeat.</p>
+</section>
+
+<section class="quote-section">
+“Good food is the foundation of genuine happiness.”
+<section id="menu">
+<h2>Our Full Menu</h2>
+
+<div class="menu-grid">
+
+<!-- COFFEE -->
+<div class="menu-card">
+<h3>☕ Coffee</h3>
+<p>Espresso – ₹120</p>
+<p>Cappuccino – ₹150</p>
+<p>Latte – ₹160</p>
+<p>Mocha – ₹170</p>
+<p>Caramel Latte – ₹180</p>
+<p>Hazelnut Coffee – ₹190</p>
+<p>Irish Coffee – ₹200</p>
+<p>Cold Coffee – ₹160</p>
+<p>Chocolate Coffee – ₹180</p>
+</div>
+
+<!-- JUICES -->
+<div class="menu-card">
+<h3>🥤 Fresh Juices</h3>
+<p>Orange Juice – ₹140</p>
+<p>Mango Juice – ₹150</p>
+<p>Watermelon Juice – ₹130</p>
+<p>Pineapple Juice – ₹140</p>
+<p>Apple Juice – ₹150</p>
+<p>Mixed Fruit Juice – ₹170</p>
+<p>Mint Lemon Cooler – ₹120</p>
+<p>Strawberry Shake – ₹180</p>
+<p>Chocolate Milkshake – ₹190</p>
+</div>
+
+<!-- SANDWICHES -->
+<div class="menu-card">
+<h3>🥪 Sandwiches</h3>
+<p>Veg Grilled – ₹120</p>
+<p>Paneer Tikka – ₹150</p>
+<p>Cheese Corn – ₹140</p>
+<p>Chicken Mayo – ₹170</p>
+<p>Club Sandwich – ₹180</p>
+<p>Cheese Burst – ₹190</p>
+<p>Spicy Mexican – ₹200</p>
+<p>BBQ Chicken – ₹220</p>
+</div>
+
+<!-- BURGERS -->
+<div class="menu-card">
+<h3>🍔 Burgers</h3>
+<p>Veg Burger – ₹130</p>
+<p>Cheese Burger – ₹160</p>
+<p>Chicken Burger – ₹170</p>
+<p>Double Patty – ₹220</p>
+<p>BBQ Chicken – ₹240</p>
+<p>Spicy Mexican – ₹210</p>
+<p>Paneer Burger – ₹200</p>
+<p>Cheese Loaded Burger – ₹250</p>
+</div>
+
+<!-- PIZZA -->
+<div class="menu-card">
+<h3>🍕 Pizza</h3>
+<p>Margherita – ₹220</p>
+<p>Farmhouse – ₹260</p>
+<p>Veg Supreme – ₹280</p>
+<p>Cheese Burst – ₹300</p>
+<p>BBQ Chicken – ₹320</p>
+<p>Pepperoni – ₹340</p>
+<p>Tandoori Paneer – ₹310</p>
+<p>Mexican Green Wave – ₹290</p>
+</div>
+
+<!-- SNACKS -->
+<div class="menu-card">
+<h3>🍟 Snacks</h3>
+<p>French Fries – ₹90</p>
+<p>Peri Peri Fries – ₹110</p>
+<p>Cheese Balls – ₹120</p>
+<p>Garlic Bread – ₹130</p>
+<p>Nachos with Dip – ₹150</p>
+<p>Onion Rings – ₹100</p>
+<p>Chicken Nuggets – ₹160</p>
+<p>Loaded Nachos – ₹180</p>
+</div>
+
+<!-- ICE CREAM -->
+<div class="menu-card">
+<h3>🍨 Ice Cream</h3>
+<p>Vanilla – ₹90</p>
+<p>Chocolate – ₹100</p>
+<p>Strawberry – ₹100</p>
+<p>Butterscotch – ₹110</p>
+<p>Black Forest Sundae – ₹150</p>
+<p>Chocolate Brownie Sundae – ₹170</p>
+<p>Triple Scoop Delight – ₹200</p>
+<p>Oreo Blast – ₹190</p>
+</div>
+
+</div>
+</section>
+
+
+
+<section id="special">
+<h2>🔥 Today’s Special Deal</h2>
+<div class="special">
+<h3>Deal Meal Pack</h3>
+<p>Burger + Pizza Slice + Fries + Cold Coffee</p>
+<h2>Only ₹199</h2>
+<p>Limited Time Offer!</p>
+</div>
+</section>
+
+<section id="feedback">
+<h2>Customer Feedback</h2>
+<div class="feedback">
+<form id="feedbackForm">
+<input type="text" placeholder="Your Name" required>
+<select required>
+<option value="">Rate Your Experience</option>
+<option>⭐⭐⭐⭐⭐ Excellent</option>
+<option>⭐⭐⭐⭐ Good</option>
+<option>⭐⭐⭐ Average</option>
+<option>⭐⭐ Poor</option>
+</select>
+<textarea placeholder="Your Feedback..." rows="4" required></textarea>
+<button type="submit">Submit Feedback</button>
+</form>
+<div class="success-message" id="successMsg">
+Thank you for your feedback! 😊
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Brew Haven Café | Anna Nagar, Chennai
+</footer>
+
+<script>
+/* Rotating Quotes */
+const quotes = [
+"Sip. Relax. Repeat.",
+"Life happens, coffee helps.",
+"Good food = Good mood.",
+"Where every sip tells a story.",
+"Serving happiness daily."
+];
+
+let index = 0;
+
+setInterval(() => {
+document.getElementById("rotating-quote").textContent = quotes[index];
+index = (index + 1) % quotes.length;
+}, 3000);
+
+/* Feedback Form */
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+e.preventDefault();
+document.getElementById("successMsg").style.display = "block";
+this.reset();
+});
+</script>
+
+</body>
+</html>
